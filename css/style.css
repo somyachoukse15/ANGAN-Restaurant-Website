@@ -10,3 +10,7 @@
 .dish-controls button:active{transform:scale(.96)}
 .dish-controls .selected-qty{min-width:18px;text-align:center;color:var(--wine);font-weight:800}
 @media(max-width:650px){.brand-wordmark{display:block;width:clamp(125px,15vw,185px);height:58px;object-fit:contain;object-position:left center}.brand-mark{display:none}}
+
+/* Remove the circular seal artwork; keep the standalone wordmark only. */
+.hero{grid-template-columns:1fr}
+.hero-art{display:none}
