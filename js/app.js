@@ -1,0 +1,23 @@
+const rupee=n=>n==null?"Price at restaurant":"₹"+n;const state={cart:{},category:"All"};const $=s=>document.querySelector(s);
+const grid=$("#menuGrid"),tabs=$("#categoryTabs"),search=$("#menuSearch");
+$("#year").textContent=new Date().getFullYear();
+function allItems(){return window.ANGAN_MENU.flatMap(c=>c.items.map(i=>({name:i[0],price:i[1],category:c.category})));}
+function renderTabs(){tabs.innerHTML=["All",...window.ANGAN_MENU.map(c=>c.category)].map(c=>'<button class="'+(state.category===c?"active":"")+'" data-cat="'+c.replace(/"/g,"&quot;")+'">'+c+'</button>').join("");}
+function renderMenu(){const q=search.value.trim().toLowerCase();const items=allItems().filter(i=>(state.category==="All"||i.category===state.category)&&i.name.toLowerCase().includes(q));grid.innerHTML=items.length?items.map(i=>'<article class="dish"><div><h3>'+i.name+'</h3><small>'+i.category+'</small></div><div class="dish-price">'+rupee(i.price)+' <button class="add-btn" data-add="'+i.name.replace(/"/g,"&quot;")+'" aria-label="Add '+i.name+'">+</button></div></article>').join(""):'<p>No dishes found. Try another search.</p>';}
+function cartItems(){return Object.entries(state.cart).filter(([,q])=>q>0).map(([name,qty])=>({...allItems().find(i=>i.name===name),qty}));}
+function total(){return cartItems().reduce((s,i)=>s+(i.price||0)*i.qty,0);}
+function updateCart(){const items=cartItems();$("#cartCount").textContent=items.reduce((s,i)=>s+i.qty,0);$("#cartTotal").textContent="₹"+total();$("#checkoutTotal").textContent="₹"+total();$("#cartItems").innerHTML=items.length?items.map(i=>'<div class="cart-row"><div><b>'+i.name+'</b><small>'+rupee(i.price)+' each</small></div><div class="qty"><button data-qty="-1" data-name="'+i.name+'">−</button><b>'+i.qty+'</b><button data-qty="1" data-name="'+i.name+'">+</button></div></div>').join(""):'<p class="empty-cart">Your cart is waiting for something delicious.</p>';}
+function add(name,n=1){state.cart[name]=(state.cart[name]||0)+n;if(state.cart[name]<=0)delete state.cart[name];updateCart();}
+function openCart(){ $("#cartDrawer").classList.add("open");$("#backdrop").classList.add("show");}
+function closeCart(){ $("#cartDrawer").classList.remove("open");$("#backdrop").classList.remove("show");}
+renderTabs();renderMenu();updateCart();
+tabs.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;state.category=b.dataset.cat;renderTabs();renderMenu();});
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)add(b.dataset.add);});
+search.addEventListener("input",renderMenu);
+$("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(b)add(b.dataset.name,Number(b.dataset.qty));});
+$("#cartOpen").onclick=openCart;$("#cartClose").onclick=closeCart;$("#backdrop").onclick=closeCart;
+$("#checkoutBtn").onclick=()=>{if(!cartItems().length){alert("Please add at least one item.");return;}closeCart();$("#checkoutModal").classList.add("show");};
+$("#checkoutClose").onclick=()=>$("#checkoutModal").classList.remove("show");
+$("#checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")$("#checkoutModal").classList.remove("show");});
+$("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cartItems().length)return;const f=new FormData(e.currentTarget);const order={name:f.get("name"),phone:f.get("phone"),type:f.get("orderType"),table:f.get("table")||"Not specified",notes:f.get("notes")||"None",items:cartItems(),total:total()};const lines=order.items.map(i=>i.qty+" × "+i.name+" — "+(i.price==null?"price to confirm":"₹"+i.price*i.qty)).join("%0A");const msg="Hello ANGAN, I would like to place an order.%0AName: "+encodeURIComponent(order.name)+"%0APhone: "+encodeURIComponent(order.phone)+"%0AOrder type: "+encodeURIComponent(order.type)+"%0ATable: "+encodeURIComponent(order.table)+"%0A%0AItems:%0A"+lines+"%0A%0ATotal (priced items): ₹"+order.total+"%0ANotes: "+encodeURIComponent(order.notes);const phone="919993609923";window.open("https://wa.me/"+phone+"?text="+msg,"_blank","noopener");$("#checkoutModal").classList.remove("show");state.cart={};updateCart();e.currentTarget.reset();alert("WhatsApp has opened with your order details. Please send the message and wait for restaurant confirmation.");});
+$("#menuToggle").onclick=()=>$("#nav").classList.toggle("show");$("#nav").addEventListener("click",e=>{if(e.target.tagName==="A")$("#nav").classList.remove("show");});
