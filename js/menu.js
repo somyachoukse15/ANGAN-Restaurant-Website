@@ -1,0 +1,14 @@
+// Menu prices are in INR and transcribed from the restaurant's printed menu.
+window.ANGAN_MENU = [
+{category:"Salad, Papad & Snacks",items:[["Onion Salad",20],["Green Salad",50],["Kachumar Salad",70],["Papad Dry",15],["Papad Fry",20],["Papad Masala",30],["Veg Pakoda",100],["Mix Pakoda",120],["Paneer Pakoda",150],["Peenat Chat",100],["Chana Rost",100],["Finger Chips",100]]},
+{category:"Chinese & Quick Bites",items:[["Chilli Paneer",200],["Chana Chilli",150],["Veg Manchurian",160],["Chilli Mashroom",220],["Veg Masala Maggi",100],["Paneer Masala Maggi",120]]},
+{category:"Paratha",items:[["Aloo Paratha",60],["Gobhi Paratha",100],["Pyaj Paratha",80],["Paneer Paratha",100],["Mix Paratha",120]]},
+{category:"Curd & Beverages",items:[["Plain Dahi",60],["Dahi Fry",25],["Bundi Rayta",100],["Veg Rayta",130],["Kadi",180],["Lassi",120],["Butter Milk",30]]},
+{category:"Seasonal Vegetables",items:[["Mix Veg",160],["Jeera Aloo",120],["Bhindi Masala",120],["Bhindi Fry",120],["Bhindi Kurkuri",150],["Lahsun Maithi",120],["Maithi Mater Malai",150],["Sev Tamatar",120],["Sev Masala",120],["Dudh Sev Bhaji",130],["Maha. Sev Bhaji",120],["Gobhi Masala",120],["Aloo Gobhi Masala",120],["Chana Masala",120],["Aloo Chhole",120],["Matar Masala",120],["Aloo Matar",120],["Veg Handi",180],["Tamatar Chatni",120],["Dum Aloo",150],["Aloo Palak",120],["Lahsun Palak",120],["Aloo Bangen",120],["Bengan Masala",120],["Bengan Bharta",150]]},
+{category:"Dal",items:[["Daal Fry",100],["Daal Butter Fry",120],["Daal Tadka",120],["Daal Jeera Fry",100],["Daal Punjabi",120],["Daal Khatti Mithi",120]]},
+{category:"Paneer & Special",items:[["Angan Special",300],["Special Dish",280],["Paneer Kolhapuri",220],["Sev Paneer",200],["Matar Paneer",200],["Chhole Paneer",200],["Paneer Masala",220],["Butter Paneer Masala",220],["Palak Paneer",200],["Kadai Paneer",220],["Shahi Paneer",220],["Paneer Punjabi",240],["Paneer Tikka Masala",240],["Paneer Bhurji Dry",270],["Paneer Bhurji Gravy",250],["Veg Kofta",220],["Malai Kofta",220],["Paneer Kofta",240],["Mashroom Masala",200],["Mashroom Paneer",240],["Kaju Kari",220],["Kaju Masala",220],["Kaju Paneer",240]]},
+{category:"Roti & Indian Bread",items:[["Tandoori Roti Plain",12],["Tandoori Roti Butter",15],["Tava Roti Plain",12],["Tava Roti Butter",15],["Tava Paratha",25],["Lachha Paratha",30],["Makka Roti",30],["Missi Roti",30],["Butter Naan",50],["Garlic Naan",60]]},
+{category:"Rice & Khichdi",items:[["Plain Rice Half",60],["Plain Rice Full",100],["Jeera Rice Half",70],["Jeera Rice Full",120],["Butter Khichdi",130],["Veg Khichdi",140],["Masala Rice",150],["Veg Pulav",150],["Veg Biryani",160],["Paneer Biryani",200],["Veg Fried Rice",180]]},
+{category:"Sweets & Beverages",items:[["Rasgulla (2 pc)",30],["Gulabjamun (2 pc)",40],["Ice Cream",null],["Cold Drinks",null],["Tea",10],["Coffee",15],["Milk",30]]},
+{category:"Special Thali",items:[["Special Dal-Bati Thali (3 bati)",130]]}
+];
